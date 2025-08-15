@@ -8,10 +8,18 @@ from .routers import auth, content, analytics, calendar
 app = FastAPI(title="LinkedIn Personal Branding AI Agent", version="0.1.0")
 
 # CORS
+origins_env = (settings.backend_cors_origins or "").strip()
+if not origins_env or origins_env == "*":
+    allow_origins = ["*"]
+    allow_credentials = False
+else:
+    allow_origins = [o.strip() for o in origins_env.split(",") if o.strip()]
+    allow_credentials = True
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[settings.backend_cors_origins],
-    allow_credentials=True,
+    allow_origins=allow_origins,
+    allow_credentials=allow_credentials,
     allow_methods=["*"],
     allow_headers=["*"],
 )

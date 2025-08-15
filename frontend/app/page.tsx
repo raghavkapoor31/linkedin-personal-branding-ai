@@ -1,14 +1,22 @@
 export default function Home() {
   return (
-    <main style={{ padding: 24, fontFamily: 'Inter, system-ui, Avenir' }}>
+    <section className="stack gap-lg">
       <h1>LinkedIn Personal Branding AI</h1>
-      <p>Connect your LinkedIn and start generating content.</p>
-      <div style={{ display: 'flex', gap: 12, marginTop: 16 }}>
-        <a href="http://localhost:8000/api/auth/linkedin/login" target="_blank" rel="noreferrer">Connect LinkedIn</a>
-        <a href="/generate" style={{ textDecoration: 'none' }}>Generate Content</a>
-        <a href="/calendar" style={{ textDecoration: 'none' }}>Calendar</a>
-        <a href="/analytics" style={{ textDecoration: 'none' }}>Analytics</a>
+      <p className="muted">Research trends, generate brand-consistent posts, schedule, and track engagement.</p>
+      <div className="row gap-sm">
+        <a className="btn" href="/generate">Generate Content</a>
+        <a className="btn" href="/calendar">Calendar</a>
+        <a className="btn" href="/analytics">Analytics</a>
+        <a className="btn btn-secondary" href="http://localhost:8000/api/auth/linkedin/login" target="_blank" rel="noreferrer">Connect LinkedIn</a>
       </div>
-    </main>
+      <div className="card">
+        <h3>How it works</h3>
+        <ol>
+          <li>Connect your LinkedIn (optional for demo).</li>
+          <li>Generate content tailored to your role and voice.</li>
+          <li>Schedule posts and monitor performance.</li>
+        </ol>
+      </div>
+    </section>
   );
 }

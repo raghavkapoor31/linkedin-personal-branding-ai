@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>LinkedIn Personal Branding AI Agent - Documentation</title>
+<style>
+  :root{--bg:#0b1120;--panel:#0f172a;--muted:#94a3b8;--text:#e2e8f0;--brand:#6366f1;--border:#1f2937}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,"Noto Sans",sans-serif}
+  .container{max-width:960px;margin:0 auto;padding:32px}
+  h1,h2,h3{margin:0 0 12px}
+  h1{font-size:28px}
+  h2{font-size:22px;margin-top:24px}
+  h3{font-size:18px;margin-top:16px}
+  p,li,code,pre{line-height:1.6}
+  pre{background:#0b1324;border:1px solid var(--border);border-radius:8px;padding:12px;overflow:auto}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px;margin:16px 0}
+  a{color:#a5b4fc}
+  @media print{body{background:#fff;color:#000} .card{border-color:#ddd} a{color:#000}}
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>LinkedIn Personal Branding AI Agent (LPB)</h1>
+    <p>An autonomous agent that researches trends, crafts brand‑consistent LinkedIn content, schedules posts, and tracks performance. Built with FastAPI and Next.js.</p>
+
+    <div class="card">
+      <h2>Executive Summary</h2>
+      <ul>
+        <li>Purpose: Automate personal branding on LinkedIn (research → ideate → generate → schedule → analyze)</li>
+        <li>Stack: FastAPI (Python), Next.js (React/TS), SQLite (dev) / Postgres (prod), APScheduler, optional OpenAI</li>
+        <li>Status: Demo mode works offline (no LinkedIn keys). OAuth + auto-posting available when keys/Page are provided</li>
+      </ul>
+    </div>
+
+    <h2>Features</h2>
+    <ul>
+      <li>Intelligent content generation with brand voice (LLM with local fallback)</li>
+      <li>Trend research via NewsAPI or built-in fallback topics</li>
+      <li>Content calendar (scheduling + auto-post background job)</li>
+      <li>Basic analytics (counts + placeholders for engagement)</li>
+      <li>Hashtag suggestions, multi-format (text/article/carousel – text implemented)</li>
+      <li>OAuth shell for LinkedIn; posting via UGC API when configured</li>
+    </ul>
+
+    <h2>Architecture</h2>
+    <ul>
+      <li>Frontend: Next.js (App Router), proxy rewrites to backend</li>
+      <li>Backend: FastAPI with routers for auth/content/analytics/calendar</li>
+      <li>Agent + Services: research, LLM, LinkedIn API, scheduler</li>
+      <li>DB: SQLAlchemy models; SQLite for dev</li>
+    </ul>
+
+    <h2>API (key endpoints)</h2>
+    <pre>GET  /health
+GET  /api/auth/linkedin/login (use ?redirect=false for JSON)
+GET  /api/auth/linkedin/callback
+POST /api/content/generate
+POST /api/content/{id}/schedule
+GET  /api/calendar/scheduled
+GET  /api/analytics/summary</pre>
+
+    <h2>Environment</h2>
+    <pre>LINKEDIN_CLIENT_ID=
+LINKEDIN_CLIENT_SECRET=
+LINKEDIN_REDIRECT_URI=http://localhost:8000/api/auth/linkedin/callback
+OPENAI_API_KEY=
+DATABASE_URL=sqlite:///./app.db
+BACKEND_CORS_ORIGINS=http://localhost:3000
+SCHEDULER_TZ=UTC</pre>
+
+    <h2>Local Development</h2>
+    <h3>Backend</h3>
+    <pre>cd backend
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn app.main:app --reload --host 127.0.0.1 --port 8000</pre>
+    <h3>Frontend</h3>
+    <pre>cd frontend
+npm install
+npm run dev</pre>
+
+    <h2>Assignment Constraint: No Business Page as a Normal User</h2>
+    <div class="card">
+      <p>LinkedIn requires a Company Page and Page Admin role to post via API (using the “Share on LinkedIn” product and the <code>w_member_social</code> scope). New or low‑trust accounts may be blocked from creating a Page (“not enough connections”). As a normal user working on an assignment, this means live auto‑posting is disabled unless you are an Admin of an existing Page.</p>
+      <ul>
+        <li><b>Demo Mode:</b> The app demonstrates research → generation → scheduling → analytics without live posting. Use “Copy body” for manual posting on linkedin.com.</li>
+        <li><b>Fast path to enable:</b> Get added as Admin to any existing org/club Page, create a Developer App, add keys to <code>.env</code>, restart backend, and auto‑posting works.</li>
+        <li><b>Future eligibility:</b> Grow your account (connections, profile completeness), then retry Page creation in 24–72 hours.</li>
+      </ul>
+    </div>
+
+    <h2>LinkedIn Integration</h2>
+    <ol>
+      <li>Create app at <a href="https://www.linkedin.com/developers/apps">linkedin.com/developers/apps</a> under your Company Page</li>
+      <li>Add products: Sign In with LinkedIn, Share on LinkedIn</li>
+      <li>Set redirect: <code>http://localhost:8000/api/auth/linkedin/callback</code></li>
+      <li>Scopes: <code>r_liteprofile r_emailaddress w_member_social</code></li>
+      <li>Put keys in <code>.env</code>, restart backend, click Connect LinkedIn</li>
+    </ol>
+
+    <h2>Troubleshooting</h2>
+    <ul>
+      <li>Frontend fetch error → use <code>/backend/...</code> paths (proxy)</li>
+      <li>OAuth not configured → set keys and restart</li>
+      <li>403 on posting → need Page Admin + <code>w_member_social</code></li>
+    </ul>
+
+    
+  </div>
+</body>
+</html>

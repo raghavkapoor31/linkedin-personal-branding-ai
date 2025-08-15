@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>LPB - Step-by-step Demo Guide</title>
+<style>
+  :root{--bg:#ffffff;--panel:#ffffff;--muted:#64748b;--text:#0f172a;--brand:#6366f1;--border:#e5e7eb}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,"Noto Sans",sans-serif}
+  .container{max-width:940px;margin:0 auto;padding:28px}
+  h1{margin:0 0 10px}
+  h2{margin:26px 0 12px}
+  p,li{line-height:1.65}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px;margin:14px 0}
+  .muted{color:var(--muted)}
+  .step{border-left:4px solid var(--brand);padding-left:12px;margin:22px 0}
+  img{display:block;max-width:100%;height:auto;border:1px solid var(--border);border-radius:8px;margin:10px 0}
+  ol{padding-left:18px}
+  code{background:#f3f4f6;border:1px solid #e5e7eb;border-radius:6px;padding:2px 6px}
+  @media print{a[href]::after{content:""} .container{padding:10mm} body{background:#fff} .card{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>LinkedIn Personal Branding AI – Step‑by‑Step Demo</h1>
+    <p class="muted">Place your screenshots in <code>docs/assets/</code> with the filenames below. Open this file in a browser and print to PDF.</p>
+
+    <div class="card">
+      <b>Screenshots to provide (save under <code>docs/assets/</code>):</b>
+      <ul>
+        <li>step1_home.png – Home with navigation and Connect LinkedIn</li>
+        <li>step2_generate.png – Generate form filled (User ID, Topic, etc.)</li>
+        <li>step3_generated.png – Generate result visible (JSON)</li>
+        <li>step4_schedule.png – After clicking “Schedule in 5 min” (toast/text)</li>
+        <li>step5_calendar.png – Calendar page with scheduled item</li>
+        <li>step6_analytics.png – Analytics page with counts</li>
+        <li>optional_oauth.png – LinkedIn OAuth/auth_url screen (if keys set)</li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <h2>Step 1 — Open the app and (optionally) connect LinkedIn</h2>
+      <ol>
+        <li>Go to <code>http://localhost:3000</code>.</li>
+        <li>Click <b>Connect LinkedIn</b> (optional for demo). If keys are not configured, you’ll see a message explaining that OAuth is disabled for now.</li>
+      </ol>
+      <img src="assets/step1_home.png" alt="Home screen"/>
+    </div>
+
+    <div class="step">
+      <h2>Step 2 — Generate content</h2>
+      <ol>
+        <li>Navigate to <b>Generate</b>.</li>
+        <li>Enter <b>User ID</b> = <code>1</code>, set <b>Topic</b> (e.g., “AI trends”), choose <b>Format</b> (Text) and <b>Language</b>.</li>
+        <li>Click <b>Generate</b>.</li>
+      </ol>
+      <img src="assets/step2_generate.png" alt="Generate form"/>
+      <img src="assets/step3_generated.png" alt="Generated content result"/>
+    </div>
+
+    <div class="step">
+      <h2>Step 3 — Schedule the post</h2>
+      <ol>
+        <li>Click <b>Schedule in 5 min</b> (or <b>Post now</b> to schedule immediately).</li>
+        <li>A confirmation message shows the scheduled time.</li>
+      </ol>
+      <img src="assets/step4_schedule.png" alt="Scheduled confirmation"/>
+    </div>
+
+    <div class="step">
+      <h2>Step 4 — View the Calendar</h2>
+      <ol>
+        <li>Open <b>Calendar</b> to see upcoming scheduled items with status.</li>
+      </ol>
+      <img src="assets/step5_calendar.png" alt="Calendar scheduled item"/>
+    </div>
+
+    <div class="step">
+      <h2>Step 5 — Check Analytics</h2>
+      <ol>
+        <li>Open <b>Analytics</b> to view totals for posts, scheduled, posted, failed, and placeholders for engagement.</li>
+      </ol>
+      <img src="assets/step6_analytics.png" alt="Analytics counters"/>
+    </div>
+
+    <div class="card">
+      <h2>Assignment note (no Page admin)</h2>
+      <p>If you are a normal user without a Company Page Admin role, LinkedIn disables API posting. Use the demo flow above and the <b>Copy body</b> button to publish manually. Once you have Page admin access, add keys to <code>.env</code> and the scheduler will auto‑post.</p>
+    </div>
+
+    <p class="muted">Printed on: <script>document.write(new Date().toLocaleString())</script></p>
+  </div>
+</body>
+</html>

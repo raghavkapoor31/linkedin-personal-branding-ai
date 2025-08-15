@@ -1,17 +1,28 @@
 from __future__ import annotations
+from typing import Dict
 from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi.responses import RedirectResponse
 from sqlalchemy.orm import Session
 from ..db import get_db
 from ..models import User, LinkedInToken
 from ..schemas import UserOut
 from ..services.linkedin import build_auth_url, exchange_code_for_token, get_member_urn
+from ..config import settings
 
 router = APIRouter()
 
 
-@router.get("/linkedin/login")
-def linkedin_login(state: str = "state") -> dict[str, str]:
-    return {"auth_url": build_auth_url(state)}
+@router.get("/linkedin/login", response_model=None)
+def linkedin_login(state: str = "state", redirect: bool = True):
+    if not settings.linkedin_client_id or not settings.linkedin_redirect_uri:
+        raise HTTPException(
+            status_code=500,
+            detail="LinkedIn OAuth is not configured. Set LINKEDIN_CLIENT_ID, LINKEDIN_CLIENT_SECRET, and LINKEDIN_REDIRECT_URI in .env",
+        )
+    url = build_auth_url(state)
+    if redirect:
+        return RedirectResponse(url=url, status_code=307)
+    return {"auth_url": url}
 
 
 @router.get("/linkedin/callback", response_model=UserOut)

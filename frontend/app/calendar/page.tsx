@@ -1,20 +1,31 @@
+"use client";
 import useSWR from "swr";
 
 const fetcher = (url: string) => fetch(url).then(res => res.json());
 
 export default function CalendarPage() {
-  const { data } = useSWR("http://localhost:8000/api/calendar/scheduled", fetcher, { refreshInterval: 5000 });
+  const { data, error } = useSWR("/backend/api/calendar/scheduled", fetcher, { refreshInterval: 5000 });
+
+  if (error) return <section className="stack gap-lg"><h2>Calendar</h2><div className="card">Error loading calendar.</div></section>;
 
   return (
-    <main style={{ padding: 24 }}>
+    <section className="stack gap-lg">
       <h2>Content Calendar</h2>
-      <ul>
-        {(data || []).map((item: any) => (
-          <li key={item.id}>
-            Content {item.content_id} → {new Date(item.scheduled_for).toLocaleString()} ({item.status})
-          </li>
-        ))}
-      </ul>
-    </main>
+      <div className="card">
+        {!data?.length ? (
+          <div className="muted">No scheduled items yet.</div>
+        ) : (
+          <ul className="stack gap-sm" style={{ listStyle: 'none', padding: 0 }}>
+            {data.map((item: any) => (
+              <li key={item.id} className="row" style={{ justifyContent:'space-between', borderBottom: '1px solid #1f2937', padding: '10px 0' }}>
+                <span>Content {item.content_id}</span>
+                <span>{new Date(item.scheduled_for).toLocaleString()}</span>
+                <span className="muted">{item.status}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </section>
   );
 }

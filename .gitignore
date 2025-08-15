@@ -1,0 +1,33 @@
+# OS
+.DS_Store
+
+# Python
+backend/.venv/
+__pycache__/
+*.pyc
+
+# Node / Next.js
+node_modules/
+frontend/node_modules/
+frontend/.next/
+frontend/.turbo/
+frontend/out/
+
+# Env & secrets
+.env
+
+# Logs & local DB
+*.log
+app.db
+backend/app.db
+
+# Build artifacts
+/dist/
+/build/
+
+# Docs local deps
+/docs/node_modules/
+
+# Editors
+.vscode/
+.idea/

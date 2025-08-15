@@ -6,9 +6,24 @@ from ..config import settings
 
 class OpenAIClient:
     def __init__(self, api_key: Optional[str] = None) -> None:
-        self.client = OpenAI(api_key=api_key or settings.openai_api_key)
+        key = api_key or settings.openai_api_key
+        self.client = OpenAI(api_key=key) if key else None
 
     def generate_post(self, *, role: str, industry_context: str, brand_voice: str, topic: Optional[str], post_format: str, language: str) -> tuple[str, Optional[str]]:
+        if self.client is None:
+            # Fallback local generation for dev without external API
+            title = f"{role.title()} on {topic or 'timely insight'}"
+            body_lines = [
+                f"{title}",
+                "",
+                f"A practical take on {industry_context} for {role}.",
+                "Key insight: Focus on outcomes and clarity.",
+                "Actionable next step: Apply one improvement this week.",
+                "",
+                f"#{industry_context.replace(' ', '')} #leadership #careers #strategy #productivity",
+            ]
+            return "\n".join(body_lines), title
+
         system_prompt = (
             "You are a LinkedIn content strategist and copywriter. "
             "Write concise, high-signal posts that drive saves and comments."
